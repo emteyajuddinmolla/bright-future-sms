@@ -1,22 +1,30 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { BrandMark } from "@/components/ui/logo";
+import Head from "next/head";
 
 export default function Home() {
-  const router = useRouter();
-
   useEffect(() => {
-    router.replace("/login");
-  }, [router]);
+    // Meta refresh fallback for static export where client-side router
+    // cannot perform a server redirect.
+    if (typeof window !== "undefined") {
+      window.location.replace("/bright-future-sms/login/");
+    }
+  }, []);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#07142B]">
-      <div className="flex flex-col items-center">
-        <BrandMark className="h-12 w-12 animate-pulse" />
-        <p className="mt-4 text-xs text-slate-400">Opening your workspace…</p>
-      </div>
-    </div>
+    <>
+      <Head>
+        <meta charSet="utf-8" />
+        <meta httpEquiv="refresh" content="0;url=/bright-future-sms/login/" />
+        <title>Redirecting…</title>
+      </Head>
+      <body>
+        <p>
+          Redirecting to{" "}
+          <a href="/bright-future-sms/login/">sign in</a>…
+        </p>
+      </body>
+    </>
   );
 }
