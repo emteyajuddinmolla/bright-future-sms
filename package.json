@@ -2,11 +2,14 @@
   "name": "bright-future-sms",
   "version": "1.0.0",
   "private": true,
+  "homepage": "https://emteyajuddinmolla.github.io/bright-future-sms",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d out"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.6",
